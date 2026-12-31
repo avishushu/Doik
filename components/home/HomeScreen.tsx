@@ -40,13 +40,12 @@ export default function HomeScreen() {
 
   // התמונה נגללת לאט יותר מהדף
   useEffect(() => {
-    const slow = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const y = Math.max(0, window.scrollY);
-        if (hero.current && slow) hero.current.style.transform = `translate3d(0, ${y * 0.5}px, 0)`;
+        if (hero.current) hero.current.style.transform = `translate3d(0, ${y * 0.5}px, 0)`;
         setScrolled(y > 300);
       });
     };
@@ -102,12 +101,12 @@ export default function HomeScreen() {
         </div>
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">{firstName ? `היי, ${firstName}` : "היי"}</h2>
+          <h2 className="text-xl font-sans font-bold">{firstName ? `היי, ${firstName}` : "היי"}</h2>
           {next && minutes !== null && (
             <div className={`${CARD} p-4 flex flex-col gap-3.5`}>
               <div className="flex justify-between items-center">
                 <div>
-                  <div className="text-xl font-bold">{friendlyDay(next.date, todayIL())} · {next.time}</div>
+                  <div className="text-xl font-sans font-bold">{friendlyDay(next.date, todayIL())} · {next.time}</div>
                   <div className="text-[15px] text-[#A99DA1]">{next.treatment}</div>
                 </div>
                 <span className="text-[13px] font-semibold text-[#E4C98A]">{countdown(minutes)}</span>
@@ -125,7 +124,7 @@ export default function HomeScreen() {
 
         <section className="flex flex-col gap-3">
           <div className="flex justify-between items-baseline">
-            <h2 className="text-xl font-bold">טיפולים</h2>
+            <h2 className="text-xl font-sans font-bold">טיפולים</h2>
             <Link href="/services" className="text-[15px] text-[#E4C98A]">לכולם</Link>
           </div>
           <div className={`${CARD} px-4 py-1 divide-y divide-[#342C30]`}>
