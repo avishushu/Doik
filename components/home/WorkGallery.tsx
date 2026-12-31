@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Work, shots } from "@/lib/works-data";
 
 export default function WorkGallery({ work, onClose, onBook }: { work: Work; onClose: () => void; onBook: () => void }) {
@@ -8,13 +9,22 @@ export default function WorkGallery({ work, onClose, onBook }: { work: Work; onC
   const track = useRef<HTMLDivElement>(null);
   const images = shots(work);
 
+  // נועלים את הדף שמאחורי הגלריה
+  useEffect(() => {
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = before;
+    };
+  }, []);
+
   const go = (j: number) => {
     track.current?.children[j]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     setK(j);
   };
 
-  return (
-    <div role="dialog" aria-modal="true" aria-label={work.name} className="fixed inset-0 z-50 bg-[#141013] text-white">
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label={work.name} className="fixed inset-x-0 top-0 h-[100dvh] z-[60] bg-[#141013] text-white overflow-hidden overscroll-contain touch-pan-x">
       <div className="max-w-md mx-auto h-full flex flex-col gap-4 py-4" style={{ paddingTop: "calc(16px + var(--sat))", paddingBottom: "calc(20px + var(--sab))" }}>
         <div className="flex justify-between items-start px-4">
           <div>
@@ -49,6 +59,7 @@ export default function WorkGallery({ work, onClose, onBook }: { work: Work; onC
           לקבוע תור בסגנון הזה
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

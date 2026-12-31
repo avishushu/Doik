@@ -18,6 +18,12 @@ const GLASS = "bg-[rgba(28,20,24,.62)] backdrop-blur-xl border border-white/15";
 const CARD = "bg-[#211B1E] rounded-[20px]";
 const QUIET = "h-11 rounded-full bg-[#322A2E] text-[15px] font-semibold flex items-center justify-center";
 
+const PARALLAX = `
+@supports (animation-timeline: scroll()) {
+  .parallax { animation: parallax linear both; animation-timeline: scroll(root block); animation-range: 0px 900px; }
+  @keyframes parallax { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,450px,0); } }
+}`;
+
 function countdown(minutes: number) {
   if (minutes < 60) return "בקרוב";
   const hours = Math.floor(minutes / 60);
@@ -38,29 +44,24 @@ export default function HomeScreen() {
   const work = WORKS[current];
   const firstName = userData?.name?.split(" ")[0];
 
-  // התמונה נגללת לאט יותר מהדף
+  // התמונה נגללת לאט יותר מהדף. כשהדפדפן תומך - ה-CSS עושה זאת בלי עיכוב, אחרת JavaScript
   useEffect(() => {
-    let frame = 0;
+    const css = CSS.supports("animation-timeline", "scroll()");
     const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const y = Math.max(0, window.scrollY);
-        if (hero.current) hero.current.style.transform = `translate3d(0, ${y * 0.5}px, 0)`;
-        setScrolled(y > 300);
-      });
+      const y = Math.max(0, window.scrollY);
+      if (!css && hero.current) hero.current.style.transform = `translate3d(0, ${y * 0.5}px, 0)`;
+      setScrolled(y > 300);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <div className="app-shell relative text-[#F6EEE8] -mb-24">
+      <style>{PARALLAX}</style>
       <div className="absolute inset-0 overflow-hidden">
-        <div ref={hero} className="will-change-transform">
+        <div ref={hero} className="parallax will-change-transform">
           <WorksLayers i={i} move={move} />
         </div>
       </div>
