@@ -5,7 +5,6 @@ import "./globals.css";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 import BookingSheet from "@/components/BookingSheet";
-import DebugConsole from "@/components/DebugConsole";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { BookingSheetProvider } from "@/lib/booking-sheet-context";
 import { AuthProvider } from "@/lib/auth-context";
@@ -68,7 +67,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <BookingSheet />
           </BookingSheetProvider>
         </AuthProvider>
-        <DebugConsole />
         <ServiceWorkerRegister />
       </body>
     </html>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useBookingSheet } from "@/lib/booking-sheet-context";
 import { useAuthContext } from "@/lib/auth-context";
 
@@ -27,6 +28,7 @@ export default function Header() {
   const { open } = useBookingSheet();
   const { userData } = useAuthContext();
   const isAdmin = userData?.role === "admin";
+  const pathname = usePathname();
 
   const navItems = isAdmin ? adminNavItems : customerNavItems;
 
@@ -49,6 +51,9 @@ export default function Header() {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  // למסך הבית של הלקוחה יש הדר משלו
+  if (pathname === "/" && !isAdmin) return null;
 
   return (
     <>
