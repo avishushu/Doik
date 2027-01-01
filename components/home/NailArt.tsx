@@ -1,5 +1,5 @@
 // ציור ריאליסטי של הציפורן בכל עיצוב, במקום תמונה מוקטנת
-const SHAPE = "M25 2C39 2 48 14 48.500 34C49 52 42 66 25 66C8 66 1 52 1.500 34C2 14 11 2 25 2Z";
+const SHAPE = "M13 4C18 2 32 2 37 4C43.500 6 46 11 46 19L45.500 42C45 55 36 63 25 63C14 63 5 55 4.500 42L4 19C4 11 6.500 6 13 4Z";
 
 const BASE: Record<string, string[]> = {
   navy: ["#2E73A8", "#143A60", "#050F20"],
@@ -15,10 +15,10 @@ const star = (x: number, y: number) => `M${x} ${y - 4.6}Q${x} ${y} ${x + 4.2} ${
 // נצנצים במיקום קבוע
 const GLITTER = Array.from({ length: 70 }, (_, k) => [3 + ((k * 17.3) % 44), 4 + ((k * 29.7) % 60), 0.25 + ((k * 7) % 5) / 10]);
 
-export default function NailArt({ id }: { id: string }) {
+export default function NailArt({ id, selected = false }: { id: string; selected?: boolean }) {
   const [a, b, c] = BASE[id] ?? BASE.nude;
   return (
-    <svg viewBox="0 0 50 68" className="w-full h-full overflow-visible" aria-hidden="true" style={{ filter: "drop-shadow(0 3px 3px rgba(0,0,0,.45))" }}>
+    <svg viewBox="-3 -2 56 76" className="w-full h-full overflow-visible" aria-hidden="true" style={{ filter: "drop-shadow(0 3px 3px rgba(0,0,0,.45))" }}>
       <defs>
         <radialGradient id={`base-${id}`} cx="40%" cy="36%" r="72%">
           <stop offset="0" stopColor={a} />
@@ -59,7 +59,7 @@ export default function NailArt({ id }: { id: string }) {
         {id === "dots" && (
           <g fill="#140E0D">
             <path d="M0 0H50V13C38 6 12 6 0 13Z" />
-            {[20, 31, 42, 53].map((y, row) =>
+            {[19, 29, 39, 49].map((y, row) =>
               [15.5, 26, 36.5].map((x, col) =>
                 (row + col) % 2 === 1 ? <path key={`${x}-${y}`} d={star(x, y)} /> : <circle key={`${x}-${y}`} cx={x} cy={y} r="2" />
               )
@@ -71,8 +71,9 @@ export default function NailArt({ id }: { id: string }) {
         <path d="M13 13C9 22 8.500 37 11 50" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".6" filter={`url(#soft-${id})`} />
         <path d="M14.500 15C12 22 11.500 30 12 36" fill="none" stroke="#fff" strokeWidth="1.300" strokeLinecap="round" opacity=".95" />
         <ellipse cx="34" cy="11" rx="4.500" ry="2" transform="rotate(28 34 11)" fill="#fff" opacity=".65" filter={`url(#soft-${id})`} />
-        <path d="M13 59C20 64 31 64 38 58" fill="none" stroke="#fff" strokeWidth="1.200" strokeLinecap="round" opacity=".45" />
+        <path d="M12 53C17 60.500 33 60.500 38 53" fill="none" stroke="#fff" strokeWidth="1.200" strokeLinecap="round" opacity=".45" />
       </g>
+      <path d={SHAPE} fill="none" stroke="var(--soft)" strokeWidth="1.800" opacity={selected ? 1 : 0} transform="translate(-2.500 -2.400) scale(1.100 1.074)" style={{ transition: "opacity .4s" }} />
     </svg>
   );
 }

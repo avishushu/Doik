@@ -11,11 +11,10 @@ import { WORKS } from "@/lib/works-data";
 import { WorksLayers, useWorks } from "./WorksHero";
 import WorkGallery from "./WorkGallery";
 import NailArt from "./NailArt";
+import AppBar from "@/components/AppBar";
 
 const WHATSAPP = `https://wa.me/972538245057?text=${encodeURIComponent("היי הודיה, הגעתי דרך האתר")}`;
 const WAZE = `https://waze.com/ul?q=${encodeURIComponent("הר חומה, ירושלים")}&navigate=yes`;
-const NAIL = { borderRadius: "50% 50% 45% 45% / 62% 62% 38% 38%" };
-const GLASS = "bg-[rgba(28,20,24,.62)] backdrop-blur-xl border border-white/15";
 const CARD = "bg-[color-mix(in_srgb,var(--accent)_9%,#1F191C)] transition-colors duration-700 rounded-[20px]";
 const QUIET = "h-11 rounded-full bg-[#322A2E] text-[15px] font-semibold flex items-center justify-center";
 
@@ -80,23 +79,7 @@ export default function HomeScreen() {
         </div>
       </div>
 
-      <header className="fixed top-0 inset-x-0 z-40 max-w-md mx-auto pointer-events-none" style={{ paddingTop: "calc(10px + var(--sat))" }}>
-        <div className={`absolute inset-0 bg-[rgba(20,16,19,.8)] backdrop-blur-2xl transition-opacity ${scrolled ? "opacity-100" : "opacity-0"}`} />
-        <div className="relative flex justify-between items-start px-3.5 pb-2">
-          <Link href="/account" aria-label="החשבון שלי" className={`pointer-events-auto w-11 h-11 rounded-full flex items-center justify-center ${GLASS}`}>
-            <span className="w-8 h-8 rounded-full bg-[var(--accent)] text-[var(--ink)] transition-colors duration-700 font-bold flex items-center justify-center">{firstName?.[0] ?? "♡"}</span>
-          </Link>
-          <div className="relative w-[116px] h-11">
-            {WORKS.map((w, k) => (
-              <img key={w.id} src={w.logo} alt={k === current ? "Hodaya nails" : ""} className="absolute top-0 inset-x-0 w-[116px] h-[94px] max-w-none transition-opacity duration-700" style={{ opacity: !scrolled && k === current ? 1 : 0 }} />
-            ))}
-            <img src="/works/flower.svg" alt="" className="absolute inset-x-0 -top-1 mx-auto h-14 transition-opacity" style={{ opacity: scrolled ? 1 : 0 }} />
-          </div>
-          <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="וואטסאפ" className={`pointer-events-auto w-11 h-11 rounded-full flex items-center justify-center text-white ${GLASS}`}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1z" /></svg>
-          </a>
-        </div>
-      </header>
+      <AppBar logo={work.logo} />
 
       <div className="relative touch-pan-y select-none" style={{ paddingTop: "128%" }} {...gestures(() => setGallery(current))}>
         <span className="absolute bottom-3 right-4 h-9 px-3.5 rounded-full bg-black/55 text-[15px] font-bold flex items-center">{work.name}</span>
@@ -107,8 +90,8 @@ export default function HomeScreen() {
         <div>
           <div className="flex justify-between">
             {WORKS.map((w, k) => (
-              <button key={w.id} onClick={() => show(k)} aria-label={w.name} aria-pressed={k === current} className={`w-[50px] h-[68px] p-[3px] border-2 transition-all duration-500 ${k === current ? "border-[var(--soft)] -translate-y-1.5" : "border-transparent"}`} style={NAIL}>
-                <NailArt id={w.id} />
+              <button key={w.id} onClick={() => show(k)} aria-label={w.name} aria-pressed={k === current} className={`w-[50px] h-[72px] transition-transform duration-500 ${k === current ? "-translate-y-1.5" : ""}`}>
+                <NailArt id={w.id} selected={k === current} />
               </button>
             ))}
           </div>
