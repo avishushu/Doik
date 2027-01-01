@@ -2,7 +2,7 @@
 const SHAPE = "M13 4C18 2 32 2 37 4C43.500 6 46 11 46 19L45.500 42C45 55 36 63 25 63C14 63 5 55 4.500 42L4 19C4 11 6.500 6 13 4Z";
 
 const BASE: Record<string, string[]> = {
-  navy: ["#2E73A8", "#143A60", "#050F20"],
+  navy: ["#1D5FA6", "#0A2856", "#020716"],
   pink: ["#F9CDD1", "#EDA4AB", "#C9737E"],
   french: ["#F4D7CC", "#E5B5A6", "#C58F81"],
   blue: ["#EAF3F9", "#BFD3E3", "#8EA8BD"],
@@ -13,7 +13,7 @@ const BASE: Record<string, string[]> = {
 const star = (x: number, y: number) => `M${x} ${y - 4.6}Q${x} ${y} ${x + 4.2} ${y}Q${x} ${y} ${x} ${y + 4.6}Q${x} ${y} ${x - 4.2} ${y}Q${x} ${y} ${x} ${y - 4.6}Z`;
 
 // נצנצים במיקום קבוע
-const GLITTER = Array.from({ length: 70 }, (_, k) => [3 + ((k * 17.3) % 44), 4 + ((k * 29.7) % 60), 0.25 + ((k * 7) % 5) / 10]);
+const GLITTER = Array.from({ length: 130 }, (_, k) => [3 + ((k * 17.3) % 44), 4 + ((k * 29.7) % 60), 0.25 + ((k * 7) % 5) / 10]);
 
 export default function NailArt({ id, selected = false }: { id: string; selected?: boolean }) {
   const [a, b, c] = BASE[id] ?? BASE.nude;

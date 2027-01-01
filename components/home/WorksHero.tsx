@@ -86,13 +86,14 @@ export function WorksLayers({ i, move }: { i: number; move: Move }) {
   const ease = `${MS}ms cubic-bezier(.4,0,.2,1)`;
   const mask = "linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)";
   return (
-    <div className="relative w-full overflow-hidden isolate" style={{ aspectRatio: "780 / 1688" }}>
+    <div className="relative w-full overflow-hidden isolate" style={{ height: "calc(var(--stage) * 2.164)" }}>
       <img
         src={`/works/bg-${WORKS[n !== null && p > 0.5 ? n : i].id}.webp`}
         alt=""
         className="absolute inset-0 w-full h-full"
-        style={{ filter: "blur(40px)", transform: "scale(1.25)" }}
+        style={{ filter: "blur(40px)", transform: "scale(1.25)", objectFit: "cover" }}
       />
+      <div className="absolute inset-y-0 left-1/2 -translate-x-1/2" style={{ width: "var(--stage)", maskImage: "linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)", WebkitMaskImage: "linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)" }}>
       {WORKS.map((w, k) => {
         const incoming = k === n;
         const active = k === i;
@@ -117,6 +118,7 @@ export function WorksLayers({ i, move }: { i: number; move: Move }) {
           />
         );
       })}
+      </div>
     </div>
   );
 }

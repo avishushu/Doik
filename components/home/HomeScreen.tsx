@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAuthContext } from "@/lib/auth-context";
 import { useBookingSheet } from "@/lib/booking-sheet-context";
 import { useTreatments } from "@/lib/use-doik-data";
@@ -23,6 +23,13 @@ const PARALLAX = `
   .parallax { animation: parallax linear both; animation-timeline: scroll(root block); animation-range: 0px 900px; }
   @keyframes parallax { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,450px,0); } }
 }`;
+
+const CONTACTS = [
+  { label: "אינסטגרם", href: "https://instagram.com/hodaya_nails9", icon: "M8 3h8a5 5 0 015 5v8a5 5 0 01-5 5H8a5 5 0 01-5-5V8a5 5 0 015-5zM12 8a4 4 0 100 8 4 4 0 000-8zM17 6.8h.01" },
+  { label: "וואטסאפ", href: WHATSAPP, icon: "M3.5 20.5l1.4-4.6A8.5 8.5 0 1112 20.500a8.500 8.500 0 01-4-1zM9 8.500c-.5 3 2.5 6.500 6 7l1-1.800-2.300-1-1 1c-1.500-.6-2.400-1.600-3-3l1-1-1-2.300z" },
+  { label: "התקשרי", href: "tel:+972538245057", icon: "M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z" },
+  { label: "Waze", href: WAZE, icon: "M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z" },
+];
 
 function countdown(minutes: number) {
   if (minutes < 60) return "בקרוב";
@@ -71,7 +78,7 @@ export default function HomeScreen() {
   }, []);
 
   return (
-    <div className="app-shell relative text-[#F6EEE8] -mb-24">
+    <div className="relative mx-auto max-w-[560px] text-[#F6EEE8] -mb-24" style={{ "--stage": "min(100vw, 560px, calc((100svh - 250px) * 0.78))" } as React.CSSProperties}>
       <style>{PARALLAX}</style>
       <div className="absolute inset-0 overflow-hidden">
         <div ref={hero} className="parallax will-change-transform">
@@ -81,9 +88,14 @@ export default function HomeScreen() {
 
       <AppBar logo={work.logo} />
 
-      <div className="relative touch-pan-y select-none" style={{ paddingTop: "128%" }} {...gestures(() => setGallery(current))}>
-        <span className="absolute bottom-3 right-4 h-9 px-3.5 rounded-full bg-black/55 text-[15px] font-bold flex items-center">{work.name}</span>
-        <span className="absolute bottom-3 left-4 h-9 px-3.5 rounded-full bg-black/55 text-[13px] font-semibold flex items-center">{work.count} תמונות</span>
+      <div className="relative touch-pan-y select-none" style={{ height: "calc(var(--stage) * 1.285)" }} {...gestures(() => setGallery(current))}>
+        <span className="absolute bottom-4 right-4 flex items-center gap-2 text-white text-[17px] font-semibold [text-shadow:0_1px_8px_rgba(0,0,0,.8)] pointer-events-none">
+          <span className="w-1 h-5 rounded-full bg-[#E4C98A]" />{work.name}
+        </span>
+        <span className="absolute bottom-3 left-4 h-10 px-4 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-[13px] font-semibold flex items-center gap-2 pointer-events-none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="8" y="8" width="13" height="13" rx="3" /><path d="M16 4H6a3 3 0 00-3 3v10" /></svg>
+          לכל {work.count} התמונות
+        </span>
       </div>
 
       <div className="relative bg-[color-mix(in_srgb,var(--accent)_6%,#141013)] transition-colors duration-700 rounded-t-[28px] px-5 pt-5 pb-28 flex flex-col gap-7 shadow-[0_-12px_32px_rgba(0,0,0,.25)]">
@@ -95,7 +107,7 @@ export default function HomeScreen() {
               </button>
             ))}
           </div>
-          <p className="text-center text-[13px] text-[#A99DA1] mt-2">דוגמאות מהעבודות. כל צבע ועיצוב אפשרי.</p>
+          <p className="text-center text-[13px] text-[#A99DA1] mt-2">גלריית העבודות שלי, דוגמאות לעיצובים שלקוחות הזמינו</p>
         </div>
 
         <section className="flex flex-col gap-3">
@@ -116,7 +128,7 @@ export default function HomeScreen() {
             </div>
           )}
           <button onClick={() => open()} className="h-14 rounded-full bg-[var(--accent)] text-[var(--ink)] transition-colors duration-700 text-[17px] font-bold">
-            {next ? "לקביעת תור נוסף" : "לקביעת תור"}
+            בא לי גם כזה
           </button>
         </section>
 
@@ -141,10 +153,19 @@ export default function HomeScreen() {
           </div>
         </section>
 
-        <section className={`${CARD} p-4 flex flex-col gap-3`}>
-          <div className="text-[15px]">הר חומה, ירושלים</div>
-          <a href={WAZE} target="_blank" rel="noreferrer" className={QUIET}>ניווט ב-Waze</a>
-          <div className="flex justify-center gap-6 text-[14px] text-[#A99DA1]">
+        <section className="flex flex-col items-center gap-4">
+          <div className="grid grid-cols-4 gap-2 w-full">
+            {CONTACTS.map((c) => (
+              <a key={c.label} href={c.href} target={c.href.startsWith("tel") ? undefined : "_blank"} rel="noreferrer" className="flex flex-col items-center gap-2 text-[13px]">
+                <span className={`${CARD} w-14 h-14 flex items-center justify-center text-[var(--soft)]`}>
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={c.icon} /></svg>
+                </span>
+                {c.label}
+              </a>
+            ))}
+          </div>
+          <div className="text-[14px] text-[#A99DA1]">הר חומה, ירושלים</div>
+          <div className="flex gap-6 text-[14px] text-[#A99DA1]">
             <Link href="/gallery">גלריה</Link>
             <Link href="/about">אודות</Link>
           </div>

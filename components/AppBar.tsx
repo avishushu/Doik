@@ -75,6 +75,9 @@ export default function AppBar({ logo = "/works/logo-light.svg" }: { logo?: stri
                 קביעת תור
               </button>
             )}
+            <a href="https://instagram.com/hodaya_nails9" target="_blank" rel="noreferrer" aria-label="האינסטגרם של הודיה" tabIndex={compact ? -1 : 0} className={`${round} overflow-hidden ${compact ? "!w-0 !border-0 opacity-0" : ""}`}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" /></svg>
+            </a>
             <button onClick={() => setMenuOpen(true)} aria-label="פתח תפריט" className={round}>
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
                 <path strokeLinecap="round" d="M5 8h14M5 16h9" />
