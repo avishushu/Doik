@@ -98,16 +98,16 @@ export default function MyBookingsPage() {
   if (!isLoggedIn) {
     return (
       <div className="app-shell px-6" style={{ paddingTop: "calc(96px + var(--sat))" }}>
-        <h1 className="font-serif text-3xl font-bold text-white mb-8">התורים שלי</h1>
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 text-center mb-6">
-          <div className="w-12 h-12 rounded-full bg-brand-rose/20 flex items-center justify-center mx-auto mb-4 text-brand-rose">
+        <h1 className="text-3xl font-bold text-white mb-8">התורים שלי</h1>
+        <div className="bg-[#211B1E] rounded-[20px] p-6 text-center mb-6">
+          <div className="w-12 h-12 rounded-full bg-brand-rose/20 flex items-center justify-center mx-auto mb-4 text-brand-soft">
             <IconLock className="w-5 h-5" />
           </div>
           <h3 className="text-lg font-bold text-white mb-2">התחברי כדי לצפות בהיסטוריית התורים שלך</h3>
           <p className="text-sm text-gray-400 mb-5">כך נזכיר לך על התור הקרוב ותוכלי לראות אותו כאן בכל רגע.</p>
           <Link
             href="/account"
-            className="inline-block bg-gradient-to-r from-brand-rose to-pink-700 text-white px-6 py-3 rounded-full text-sm font-bold"
+            className="inline-block bg-brand-rose text-brand-ink px-6 py-3 rounded-full text-sm font-bold"
           >
             התחברות / הרשמה
           </Link>
@@ -124,7 +124,7 @@ export default function MyBookingsPage() {
 
   return (
     <div className="app-shell px-6" style={{ paddingTop: "calc(96px + var(--sat))" }}>
-      <h1 className="font-serif text-3xl font-bold text-white mb-8">התורים שלי</h1>
+      <h1 className="text-3xl font-bold text-white mb-8">התורים שלי</h1>
 
       {fetching && <p className="text-gray-400 text-sm mb-6">טוען...</p>}
 
@@ -136,9 +136,9 @@ export default function MyBookingsPage() {
 
       <div className="space-y-3 mb-6">
         {bookings.map((b) => (
-          <div key={b.id} className="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <div key={b.id} className="bg-[#211B1E] rounded-[20px] p-4">
             <h3 className="font-bold text-white mb-1">{b.treatment}</h3>
-            <p className="text-sm text-brand-rose font-semibold tabular-nums mb-3">
+            <p className="text-sm text-brand-soft font-semibold tabular-nums mb-3">
               {b.date} · {b.time}
             </p>
             <div className="flex gap-2">
@@ -163,7 +163,7 @@ export default function MyBookingsPage() {
 
       <button
         onClick={() => open()}
-        className="w-full bg-gradient-to-r from-brand-rose to-pink-700 text-white rounded-full py-3.5 text-sm font-bold active:scale-95 transition-transform"
+        className="w-full bg-brand-rose text-brand-ink rounded-full py-3.5 text-sm font-bold active:scale-95 transition-transform"
       >
         הזמיני תור נוסף
       </button>

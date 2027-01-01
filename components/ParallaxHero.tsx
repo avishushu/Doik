@@ -37,7 +37,7 @@ export default function ParallaxHero() {
           <div ref={mediaRef} style={{ willChange: "transform" }}>
             <img
               src="/icons/doik_hero_250926.jpg"
-              alt="DOIK nails"
+              alt="Hodaya nails"
               className="w-full h-auto block"
             />
           </div>
@@ -50,7 +50,7 @@ export default function ParallaxHero() {
           <div dir="ltr" className="flex items-baseline gap-2 justify-end w-full">
             <span className="font-latin italic font-bold text-5xl tracking-wide text-white">DOIK</span>
           </div>
-          <span className="block mt-1 text-sm font-sans font-bold tracking-[0.35em] text-brand-rose uppercase">
+          <span className="block mt-1 text-sm font-sans font-bold tracking-[0.35em] text-brand-soft uppercase">
             nails
           </span>
         </div>

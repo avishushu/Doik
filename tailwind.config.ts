@@ -15,9 +15,11 @@ const config: Config = {
         rose: "#D9A9AE",
         goldline: "#A9855B",
         brand: {
-          dark: "#050505",
-          rose: "#be185d",
-          pink: "#fce7f3",
+          dark: "#141013",
+          rose: "rgb(var(--accent-rgb) / <alpha-value>)",
+          soft: "rgb(var(--soft-rgb) / <alpha-value>)",
+          ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+          pink: "#F6EEE8",
         },
       },
       fontFamily: {

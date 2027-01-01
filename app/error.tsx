@@ -24,12 +24,12 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       className="app-shell px-6 flex flex-col items-center justify-center text-center"
       style={{ paddingTop: "calc(96px + var(--sat))", minHeight: "70vh" }}
     >
-      <h1 className="font-serif text-2xl font-bold text-white mb-2">משהו השתבש</h1>
+      <h1 className="text-2xl font-bold text-white mb-2">משהו השתבש</h1>
       <p className="text-sm text-gray-400 mb-6">נסי לטעון שוב. אם זה חוזר, אפשר לפנות אלינו בוואטסאפ.</p>
       <button
         type="button"
         onClick={retry}
-        className="w-full max-w-xs bg-gradient-to-r from-brand-rose to-pink-700 text-white rounded-full py-3.5 text-sm font-bold mb-3"
+        className="w-full max-w-xs bg-brand-rose text-brand-ink rounded-full py-3.5 text-sm font-bold mb-3"
       >
         נסי שוב
       </button>

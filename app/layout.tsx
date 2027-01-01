@@ -28,12 +28,12 @@ const latin = Playfair_Display({
 // viewportFit: "cover" - קריטי: בלעדיו כל env(safe-area-inset-*) שכבר
 // משתמשים בו בכל האפליקציה מחזיר 0 בפועל, בלי קשר לקוד עצמו
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#141013",
   viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
-  title: "DOIK nails",
+  title: "Hodaya nails",
   description: "לק ג'ל מקצועי בירושלים",
   manifest: "/manifest.json",
   icons: {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "DOIK nails",
+    title: "Hodaya nails",
   },
 };
 
@@ -56,8 +56,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased bg-brand-dark text-white relative overflow-x-hidden">
         <div id="scroll-sentinel" className="absolute top-10 inset-x-0 h-px pointer-events-none" />
         <div className="fixed inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
-          <div className="absolute top-[10%] right-[-10%] w-[250px] h-[250px] bg-pink-700/20 rounded-full mix-blend-screen blur-[80px] animate-blob" />
-          <div className="absolute bottom-[20%] left-[-10%] w-[250px] h-[250px] bg-purple-700/20 rounded-full mix-blend-screen blur-[80px]" style={{ animationDelay: "2s" }} />
+          <div className="absolute top-[10%] right-[-10%] w-[250px] h-[250px] bg-brand-rose/10 rounded-full mix-blend-screen blur-[80px] animate-blob" />
+          <div className="absolute bottom-[20%] left-[-10%] w-[250px] h-[250px] bg-brand-rose/10 rounded-full mix-blend-screen blur-[80px]" style={{ animationDelay: "2s" }} />
         </div>
         <AuthProvider>
           <BookingSheetProvider>

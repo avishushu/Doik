@@ -10,12 +10,13 @@ import { friendlyDay, todayIL } from "@/lib/date-utils";
 import { WORKS } from "@/lib/works-data";
 import { WorksLayers, useWorks } from "./WorksHero";
 import WorkGallery from "./WorkGallery";
+import NailArt from "./NailArt";
 
 const WHATSAPP = `https://wa.me/972538245057?text=${encodeURIComponent("היי הודיה, הגעתי דרך האתר")}`;
 const WAZE = `https://waze.com/ul?q=${encodeURIComponent("הר חומה, ירושלים")}&navigate=yes`;
 const NAIL = { borderRadius: "50% 50% 45% 45% / 62% 62% 38% 38%" };
 const GLASS = "bg-[rgba(28,20,24,.62)] backdrop-blur-xl border border-white/15";
-const CARD = "bg-[#211B1E] rounded-[20px]";
+const CARD = "bg-[color-mix(in_srgb,var(--accent)_9%,#1F191C)] transition-colors duration-700 rounded-[20px]";
 const QUIET = "h-11 rounded-full bg-[#322A2E] text-[15px] font-semibold flex items-center justify-center";
 
 const PARALLAX = `
@@ -44,6 +45,19 @@ export default function HomeScreen() {
   const work = WORKS[current];
   const firstName = userData?.name?.split(" ")[0];
 
+  // ערכת הצבעים של המסך לפי העבודה המוצגת. נשמרת על הדף כולו כדי שגם התפריט התחתון יקבל אותה
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty("--accent", work.accent);
+    root.setProperty("--ink", work.ink);
+    root.setProperty("--soft", work.soft);
+    const rgb = (hex: string) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)).join(" ");
+    root.setProperty("--accent-rgb", rgb(work.accent));
+    root.setProperty("--ink-rgb", rgb(work.ink));
+    root.setProperty("--soft-rgb", rgb(work.soft));
+    return () => ["accent", "ink", "soft"].forEach((v) => [`--${v}`, `--${v}-rgb`].forEach((p) => root.removeProperty(p)));
+  }, [work]);
+
   // התמונה נגללת לאט יותר מהדף. כשהדפדפן תומך - ה-CSS עושה זאת בלי עיכוב, אחרת JavaScript
   useEffect(() => {
     const css = CSS.supports("animation-timeline", "scroll()");
@@ -70,7 +84,7 @@ export default function HomeScreen() {
         <div className={`absolute inset-0 bg-[rgba(20,16,19,.8)] backdrop-blur-2xl transition-opacity ${scrolled ? "opacity-100" : "opacity-0"}`} />
         <div className="relative flex justify-between items-start px-3.5 pb-2">
           <Link href="/account" aria-label="החשבון שלי" className={`pointer-events-auto w-11 h-11 rounded-full flex items-center justify-center ${GLASS}`}>
-            <span className="w-8 h-8 rounded-full bg-[#E4C98A] text-[#1E1406] font-bold flex items-center justify-center">{firstName?.[0] ?? "♡"}</span>
+            <span className="w-8 h-8 rounded-full bg-[var(--accent)] text-[var(--ink)] transition-colors duration-700 font-bold flex items-center justify-center">{firstName?.[0] ?? "♡"}</span>
           </Link>
           <div className="relative w-[116px] h-11">
             {WORKS.map((w, k) => (
@@ -89,12 +103,12 @@ export default function HomeScreen() {
         <span className="absolute bottom-3 left-4 h-9 px-3.5 rounded-full bg-black/55 text-[13px] font-semibold flex items-center">{work.count} תמונות</span>
       </div>
 
-      <div className="relative bg-[#141013] rounded-t-[28px] px-5 pt-5 pb-28 flex flex-col gap-7 shadow-[0_-12px_32px_rgba(0,0,0,.25)]">
+      <div className="relative bg-[color-mix(in_srgb,var(--accent)_6%,#141013)] transition-colors duration-700 rounded-t-[28px] px-5 pt-5 pb-28 flex flex-col gap-7 shadow-[0_-12px_32px_rgba(0,0,0,.25)]">
         <div>
           <div className="flex justify-between">
             {WORKS.map((w, k) => (
-              <button key={w.id} onClick={() => show(k)} aria-label={w.name} aria-pressed={k === current} className={`w-[50px] h-[68px] p-[3px] border-2 transition-transform ${k === current ? "border-[#E4C98A] -translate-y-1.5" : "border-transparent"}`} style={NAIL}>
-                <img src={`/works/${w.id}-0.webp`} alt="" className="w-full h-full object-cover" style={NAIL} />
+              <button key={w.id} onClick={() => show(k)} aria-label={w.name} aria-pressed={k === current} className={`w-[50px] h-[68px] p-[3px] border-2 transition-all duration-500 ${k === current ? "border-[var(--soft)] -translate-y-1.5" : "border-transparent"}`} style={NAIL}>
+                <NailArt id={w.id} />
               </button>
             ))}
           </div>
@@ -110,7 +124,7 @@ export default function HomeScreen() {
                   <div className="text-xl font-sans font-bold">{friendlyDay(next.date, todayIL())} · {next.time}</div>
                   <div className="text-[15px] text-[#A99DA1]">{next.treatment}</div>
                 </div>
-                <span className="text-[13px] font-semibold text-[#E4C98A]">{countdown(minutes)}</span>
+                <span className="text-[13px] font-semibold text-[var(--soft)] transition-colors duration-700">{countdown(minutes)}</span>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <a href={WAZE} target="_blank" rel="noreferrer" className={QUIET}>ניווט</a>
@@ -118,7 +132,7 @@ export default function HomeScreen() {
               </div>
             </div>
           )}
-          <button onClick={() => open()} className="h-14 rounded-full bg-[#E4C98A] text-[#1E1406] text-[17px] font-bold">
+          <button onClick={() => open()} className="h-14 rounded-full bg-[var(--accent)] text-[var(--ink)] transition-colors duration-700 text-[17px] font-bold">
             {next ? "לקביעת תור נוסף" : "לקביעת תור"}
           </button>
         </section>
@@ -126,7 +140,7 @@ export default function HomeScreen() {
         <section className="flex flex-col gap-3">
           <div className="flex justify-between items-baseline">
             <h2 className="text-xl font-sans font-bold">טיפולים</h2>
-            <Link href="/services" className="text-[15px] text-[#E4C98A]">לכולם</Link>
+            <Link href="/services" className="text-[15px] text-[var(--soft)] transition-colors duration-700">לכולם</Link>
           </div>
           <div className={`${CARD} px-4 py-1 divide-y divide-[#342C30]`}>
             {loading && <p className="py-5 text-[15px] text-[#A99DA1]">טוען טיפולים...</p>}
@@ -138,7 +152,7 @@ export default function HomeScreen() {
                   <span className="block text-[17px] font-semibold">{t.title}</span>
                   <span className="text-[13px] text-[#A99DA1]">{t.duration} דק׳ · ₪{t.price}</span>
                 </span>
-                <span className="text-[15px] font-semibold text-[#E4C98A]">קביעה</span>
+                <span className="text-[15px] font-semibold text-[var(--soft)] transition-colors duration-700">קביעה</span>
               </button>
             ))}
           </div>

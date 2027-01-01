@@ -71,8 +71,8 @@ export default function Header() {
           }`}
         >
           <div dir="ltr" className="flex items-baseline gap-1.5">
-            <span className="font-latin italic font-bold text-xl tracking-wide text-white">DOIK</span>
-            <span className="text-[10px] font-sans font-bold tracking-[0.2em] text-brand-rose uppercase">nails</span>
+            <img src="/works/logo-light.svg" alt="Hodaya nails" className="h-12 w-auto" />
+            <span className="text-[10px] font-sans font-bold tracking-[0.2em] text-brand-soft uppercase">nails</span>
           </div>
           <button
             onClick={() => setMenuOpen(true)}
@@ -87,7 +87,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0a0a0a]/98 backdrop-blur-2xl flex flex-col items-center justify-center gap-8">
+        <div className="fixed inset-0 z-50 bg-[#141013]/98 backdrop-blur-2xl flex flex-col items-center justify-center gap-8">
           <button
             onClick={() => setMenuOpen(false)}
             className="absolute left-4 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 text-white"
@@ -103,7 +103,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="font-serif text-3xl font-bold text-white hover:text-brand-rose transition-colors"
+              className="text-3xl font-bold text-white hover:text-brand-soft transition-colors"
             >
               {item.label}
             </Link>
@@ -114,7 +114,7 @@ export default function Header() {
                 setMenuOpen(false);
                 open();
               }}
-              className="mt-4 bg-gradient-to-r from-brand-rose to-pink-700 text-white px-8 py-3 rounded-full text-lg font-bold"
+              className="mt-4 bg-brand-rose text-brand-ink px-8 py-3 rounded-full text-lg font-bold"
             >
               קביעת תור
             </button>

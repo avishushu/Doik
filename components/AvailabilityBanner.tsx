@@ -39,10 +39,10 @@ export default function AvailabilityBanner() {
     <button
       type="button"
       onClick={() => open()}
-      className="inline-flex items-center gap-3 bg-pink-950/40 border border-brand-rose/30 rounded-full px-4 py-2 backdrop-blur-md w-full text-right"
+      className="inline-flex items-center gap-3 bg-brand-rose/10 border border-brand-rose/30 rounded-full px-4 py-2 backdrop-blur-md w-full text-right"
     >
       <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-rose" />
-      <span className="text-sm font-semibold text-pink-100 tracking-wide">
+      <span className="text-sm font-semibold text-brand-soft tracking-wide">
         התור הפנוי הקרוב: {friendlyDay(result.date, today)}
       </span>
     </button>

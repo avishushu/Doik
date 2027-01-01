@@ -123,10 +123,10 @@ export default function TreatmentsPage() {
   return (
     <div className="app-shell px-6" style={{ paddingTop: "calc(96px + var(--sat))" }}>
       <div className="flex items-center justify-between mb-2">
-        <h1 className="font-serif text-3xl font-bold text-white">ניהול טיפולים</h1>
+        <h1 className="text-3xl font-bold text-white">ניהול טיפולים</h1>
         <button
           onClick={openNewForm}
-          className="w-9 h-9 rounded-full bg-gradient-to-r from-brand-rose to-pink-700 text-white flex items-center justify-center text-xl font-bold"
+          className="w-9 h-9 rounded-full bg-brand-rose text-brand-ink flex items-center justify-center text-xl font-bold"
           aria-label="הוסיפי טיפול"
         >
           +
@@ -157,10 +157,10 @@ export default function TreatmentsPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between items-start">
                   <h3 className="font-bold text-white truncate">{t.title}</h3>
-                  <span className="text-brand-rose text-sm font-bold tabular-nums flex-shrink-0">₪{t.price}</span>
+                  <span className="text-brand-soft text-sm font-bold tabular-nums flex-shrink-0">₪{t.price}</span>
                 </div>
                 <p className="text-sm text-gray-400 tabular-nums">{t.duration} דקות</p>
-                {t.featured && <span className="text-[10px] text-brand-rose font-bold">★ בולט בעמוד הבית</span>}
+                {t.featured && <span className="text-[10px] text-brand-soft font-bold">★ בולט בעמוד הבית</span>}
               </div>
             </div>
             <div className="flex gap-2 mt-2">
@@ -194,9 +194,9 @@ export default function TreatmentsPage() {
             if (e.target === e.currentTarget) setShowForm(false);
           }}
         >
-          <div className="w-full max-w-md bg-[#121212] border-t border-white/10 rounded-t-[2.5rem] p-6 max-h-[85vh] overflow-y-auto" style={{ paddingBottom: "calc(24px + var(--sab))" }}>
+          <div className="w-full max-w-md bg-[#1C171A] border-t border-white/10 rounded-t-[2.5rem] p-6 max-h-[85vh] overflow-y-auto" style={{ paddingBottom: "calc(24px + var(--sab))" }}>
             <div className="w-12 h-1.5 bg-gray-600/60 rounded-full mx-auto mb-6" />
-            <h3 className="text-xl font-serif font-bold text-white mb-5">
+            <h3 className="text-xl font-bold text-white mb-5">
               {editingId ? "עריכת טיפול" : "טיפול חדש"}
             </h3>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -256,7 +256,7 @@ export default function TreatmentsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 bg-gradient-to-r from-brand-rose to-pink-700 text-white rounded-full py-3.5 text-sm font-bold disabled:opacity-60"
+                  className="flex-1 bg-brand-rose text-brand-ink rounded-full py-3.5 text-sm font-bold disabled:opacity-60"
                 >
                   {saving ? "שומרת..." : editingId ? "שמירת שינויים" : "הוספת טיפול"}
                 </button>

@@ -24,9 +24,9 @@ export default function NextBookingCard() {
   if (!next || minutes === null) return null;
 
   return (
-    <div className="bg-gradient-to-r from-pink-950/40 to-purple-950/40 border border-brand-rose/20 rounded-2xl p-4 flex justify-between items-center backdrop-blur-md">
+    <div className="bg-gradient-to-r from-brand-rose/10 to-brand-rose/10 border border-brand-rose/20 rounded-2xl p-4 flex justify-between items-center backdrop-blur-md">
       <div>
-        <span className="text-xs text-pink-300 font-bold uppercase tracking-wider">התור הקרוב שלך</span>
+        <span className="text-xs text-brand-soft font-bold uppercase tracking-wider">התור הקרוב שלך</span>
         <h4 className="font-bold text-white text-sm">{next.treatment}</h4>
       </div>
       <div className="text-left tabular-nums">

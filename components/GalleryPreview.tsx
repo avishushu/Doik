@@ -5,7 +5,7 @@ export default function GalleryPreview() {
   return (
     <div className="mt-12">
       <div className="mb-6">
-        <h2 className="text-2xl font-serif font-bold text-white">מהעבודות שלנו</h2>
+        <h2 className="text-2xl font-bold text-white">מהעבודות שלנו</h2>
         <p className="text-xs text-gray-400">קצת מהיצירות האחרונות</p>
       </div>
 

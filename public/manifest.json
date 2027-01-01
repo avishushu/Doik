@@ -1,11 +1,11 @@
 {
-  "name": "DOIK nails",
-  "short_name": "DOIK nails",
+  "name": "Hodaya nails",
+  "short_name": "Hodaya nails",
   "description": "לק ג'ל מקצועי בירושלים",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#141013",
+  "theme_color": "#141013",
   "lang": "he",
   "dir": "rtl",
   "icons": [

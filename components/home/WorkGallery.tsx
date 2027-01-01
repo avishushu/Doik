@@ -55,7 +55,7 @@ export default function WorkGallery({ work, onClose, onBook }: { work: Work; onC
           ))}
         </div>
 
-        <button onClick={onBook} className="mx-6 h-14 rounded-full bg-[#E4C98A] text-[#1E1406] text-lg font-bold">
+        <button onClick={onBook} className="mx-6 h-14 rounded-full text-lg font-bold" style={{ background: work.accent, color: work.ink }}>
           לקבוע תור בסגנון הזה
         </button>
       </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useAuthContext } from "@/lib/auth-context";
 
 const WHATSAPP_NUMBER = "972538245057";
@@ -12,28 +13,30 @@ const wazeHref = `https://waze.com/ul?q=${encodeURIComponent("הר חומה, י�
 export default function BottomNav() {
   const { userData } = useAuthContext();
   const isAdmin = userData?.role === "admin";
+  const pathname = usePathname();
+  const tone = (href: string) => (pathname === href ? "text-brand-soft" : "text-gray-400 hover:text-white");
   const [showNavNotice, setShowNavNotice] = useState(false);
 
   if (isAdmin) {
     return (
       <nav
-        className="fixed bottom-0 inset-x-0 z-40 max-w-md mx-auto bg-[rgba(18,18,18,0.8)] backdrop-blur-2xl border-t border-white/10 px-6 py-3"
+        className="fixed bottom-2.5 inset-x-2.5 z-40 max-w-[428px] mx-auto rounded-[32px] bg-[rgba(40,33,37,0.74)] backdrop-blur-2xl border border-white/10 shadow-[0_12px_32px_rgba(0,0,0,.35)] px-6 py-2.5"
         style={{ paddingBottom: "var(--sab)" }}
       >
         <div className="flex justify-between items-center">
-          <Link href="/admin" className="flex flex-col items-center gap-1 text-brand-rose">
+          <Link href="/admin" className={`flex flex-col items-center gap-1 ${tone("/admin")}`}>
             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg>
             <span className="text-[10px] font-bold">לוח בקרה</span>
           </Link>
-          <Link href="/admin/treatments" className="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
+          <Link href="/admin/treatments" className={`flex flex-col items-center gap-1 ${tone("/admin/treatments")}`}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
             <span className="text-[10px] font-bold">טיפולים</span>
           </Link>
-          <Link href="/admin/availability" className="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
+          <Link href="/admin/availability" className={`flex flex-col items-center gap-1 ${tone("/admin/availability")}`}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
             <span className="text-[10px] font-bold">זמינות</span>
           </Link>
-          <Link href="/account" className="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
+          <Link href="/account" className={`flex flex-col items-center gap-1 ${tone("/account")}`}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5z" /></svg>
             <span className="text-[10px] font-bold">חשבון</span>
           </Link>
@@ -45,15 +48,15 @@ export default function BottomNav() {
   return (
     <>
     <nav
-      className="fixed bottom-0 inset-x-0 z-40 max-w-md mx-auto bg-[rgba(18,18,18,0.8)] backdrop-blur-2xl border-t border-white/10 px-6 py-3"
+      className="fixed bottom-2.5 inset-x-2.5 z-40 max-w-[428px] mx-auto rounded-[32px] bg-[rgba(40,33,37,0.74)] backdrop-blur-2xl border border-white/10 shadow-[0_12px_32px_rgba(0,0,0,.35)] px-6 py-2.5"
       style={{ paddingBottom: "var(--sab)" }}
     >
       <div className="flex justify-between items-center">
-        <Link href="/" className="flex flex-col items-center gap-1 text-brand-rose">
+        <Link href="/" className={`flex flex-col items-center gap-1 ${tone("/")}`}>
           <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg>
           <span className="text-[10px] font-bold">ראשי</span>
         </Link>
-        <Link href="/my-bookings" className="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
+        <Link href="/my-bookings" className={`flex flex-col items-center gap-1 ${tone("/my-bookings")}`}>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
           <span className="text-[10px] font-bold">תורים</span>
         </Link>
@@ -78,10 +81,10 @@ export default function BottomNav() {
       >
         <div
           dir="rtl"
-          className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#141414] p-6 text-right"
+          className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#1C171A] p-6 text-right"
           onClick={(e) => e.stopPropagation()}
         >
-          <h3 id="nav-notice-title" className="font-serif text-xl font-bold text-white mb-2">ניווט לכיוון כללי</h3>
+          <h3 id="nav-notice-title" className="text-xl font-bold text-white mb-2">ניווט לכיוון כללי</h3>
           <p className="text-sm text-gray-300 leading-relaxed mb-6">
             זה ניווט לכיוון כללי, להר חומה בירושלים. למיקום מדויק יש לפנות בוואטסאפ.
           </p>
@@ -91,7 +94,7 @@ export default function BottomNav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setShowNavNotice(false)}
-              className="w-full text-center bg-brand-rose text-white font-bold rounded-full py-3 text-sm"
+              className="w-full text-center bg-brand-rose text-brand-ink font-bold rounded-full py-3 text-sm"
             >
               המשך לניווט
             </a>

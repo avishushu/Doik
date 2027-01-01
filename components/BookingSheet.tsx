@@ -236,7 +236,7 @@ export default function BookingSheet() {
         particleCount: 80,
         spread: 60,
         origin: { y: 0.8 },
-        colors: ["#be185d", "#fce7f3", "#ffffff"],
+        colors: ["#E4C98A", "#FBECB8", "#ffffff"],
       });
       setStatus("success");
 
@@ -296,7 +296,7 @@ export default function BookingSheet() {
     >
       <div
         ref={sheetRef}
-        className={`absolute bottom-0 inset-x-0 max-w-md mx-auto bg-[#121212] border-t border-white/10 rounded-t-[2.5rem] h-[85vh] max-h-[85vh] flex flex-col ${
+        className={`absolute bottom-0 inset-x-0 max-w-md mx-auto bg-[#1C171A] border-t border-white/10 rounded-t-[2.5rem] h-[85vh] max-h-[85vh] flex flex-col ${
           dragging ? "" : "transition-transform duration-[400ms]"
         }`}
         style={{ transform: sheetTransform, paddingBottom: "var(--sab)" }}
@@ -330,17 +330,17 @@ export default function BookingSheet() {
         <div className="px-6 flex-1 min-h-0 overflow-y-auto">
           {showSavePrompt ? (
             <div className="py-6 text-center">
-              <div className="w-14 h-14 rounded-full bg-brand-rose/20 flex items-center justify-center mx-auto mb-4 text-brand-rose">
+              <div className="w-14 h-14 rounded-full bg-brand-rose/20 flex items-center justify-center mx-auto mb-4 text-brand-soft">
                 <IconHeart className="w-7 h-7" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-white mb-2">לשמור את הפרטים שלך?</h3>
+              <h3 className="text-xl font-bold text-white mb-2">לשמור את הפרטים שלך?</h3>
               <p className="text-sm text-gray-400 mb-6">
                 כך נזכיר לך על התור ותוכלי לראות אותו כאן בכל רגע - לוקח רק חצי דקה.
               </p>
               <div className="flex flex-col gap-3">
                 <button
                   onClick={goRegister}
-                  className="w-full bg-gradient-to-r from-brand-rose to-pink-700 text-white rounded-2xl py-3.5 font-bold"
+                  className="w-full bg-brand-rose text-brand-ink rounded-2xl py-3.5 font-bold"
                 >
                   כן, שמרי לי את הפרטים
                 </button>
@@ -351,13 +351,13 @@ export default function BookingSheet() {
             </div>
           ) : status === "success" ? (
             <div className="py-10 text-center">
-              <p className="text-xl font-serif font-bold text-white">✓ התור שוריין בהצלחה!</p>
+              <p className="text-xl font-bold text-white">✓ התור שוריין בהצלחה!</p>
             </div>
           ) : (
             <>
               {step === 0 && (
                 <div className="py-2">
-                  <h3 className="text-2xl font-serif font-bold text-white mb-1">איזה טיפול תרצי?</h3>
+                  <h3 className="text-2xl font-bold text-white mb-1">איזה טיפול תרצי?</h3>
                   <p className="text-sm text-gray-400 mb-5">בחרי מהרשימה כדי להמשיך</p>
                   {treatmentsLoading && <p className="text-gray-400 text-sm">טוענת...</p>}
                   {treatmentsError && (
@@ -378,7 +378,7 @@ export default function BookingSheet() {
                           <p className="text-white font-semibold">{t.title}</p>
                           <p className="text-xs text-gray-400 tabular-nums">{t.duration} דקות</p>
                         </div>
-                        <span className="text-brand-rose font-bold tabular-nums">₪{t.price}</span>
+                        <span className="text-brand-soft font-bold tabular-nums">₪{t.price}</span>
                       </button>
                     ))}
                   </div>
@@ -390,7 +390,7 @@ export default function BookingSheet() {
                   <button type="button" onClick={() => setStep(0)} className="text-sm text-gray-400 mb-3">
                     ← שינוי טיפול
                   </button>
-                  <h3 className="text-2xl font-serif font-bold text-white mb-1">מתי נוח לך?</h3>
+                  <h3 className="text-2xl font-bold text-white mb-1">מתי נוח לך?</h3>
                   <p className="text-sm text-gray-400 mb-5">{selectedTreatment?.title}</p>
 
                   {daysLoading && <p className="text-gray-400 text-sm mb-4">טוענת ימים פנויים...</p>}
@@ -418,7 +418,7 @@ export default function BookingSheet() {
                   <button type="button" onClick={() => setStep(1)} className="text-sm text-gray-400 mb-3">
                     ← שינוי תאריך
                   </button>
-                  <h3 className="text-2xl font-serif font-bold text-white mb-1">באיזו שעה?</h3>
+                  <h3 className="text-2xl font-bold text-white mb-1">באיזו שעה?</h3>
                   <p className="text-sm text-gray-400 mb-5">
                     {selectedDate} {checkingSlots && "· בודקת זמינות..."}
                   </p>
@@ -489,13 +489,13 @@ export default function BookingSheet() {
                   </button>
                   <div className="flex justify-between items-start mb-6">
                     <div>
-                      <h3 className="text-2xl font-serif font-bold text-white">{selectedTreatment?.title}</h3>
+                      <h3 className="text-2xl font-bold text-white">{selectedTreatment?.title}</h3>
                       <p className="text-sm text-gray-400 tabular-nums">
                         {selectedDate} · {selectedTime} · {selectedTreatment?.duration} דק׳
                       </p>
                     </div>
                     {selectedTreatment && (
-                      <span className="text-xl font-bold text-brand-rose tabular-nums">₪{selectedTreatment.price}</span>
+                      <span className="text-xl font-bold text-brand-soft tabular-nums">₪{selectedTreatment.price}</span>
                     )}
                   </div>
 
@@ -503,8 +503,8 @@ export default function BookingSheet() {
                     {profileLoading ? (
                       <p className="text-sm text-gray-400">טוענת את הפרטים שלך...</p>
                     ) : hasProfile ? (
-                      <div className="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-brand-rose/20 flex items-center justify-center text-brand-rose">
+                      <div className="bg-[#211B1E] rounded-[20px] p-4 flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-full bg-brand-rose/20 flex items-center justify-center text-brand-soft">
                           <IconUser className="w-4 h-4" />
                         </div>
                         <div>
@@ -543,7 +543,7 @@ export default function BookingSheet() {
                     <button
                       type="submit"
                       disabled={status === "loading" || profileLoading}
-                      className="w-full rounded-2xl py-4 font-bold text-lg shadow-lg active:scale-95 transition-transform mt-2 flex items-center justify-center gap-2 text-white disabled:opacity-60 bg-gradient-to-r from-brand-rose to-pink-700"
+                      className="w-full rounded-2xl py-4 font-bold text-lg shadow-lg active:scale-95 transition-transform mt-2 flex items-center justify-center gap-2 disabled:opacity-60 bg-brand-rose text-brand-ink"
                     >
                       {status === "loading" ? "שומר תור..." : "אישור והבטחת התור"}
                     </button>

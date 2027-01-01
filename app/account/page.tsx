@@ -181,7 +181,7 @@ export default function AccountPage() {
   if (isLoggedIn) {
     return (
       <div className="app-shell px-6" style={{ paddingTop: "calc(96px + var(--sat))" }}>
-        <h1 className="font-serif text-3xl font-bold text-white mb-6">החשבון שלי</h1>
+        <h1 className="text-3xl font-bold text-white mb-6">החשבון שלי</h1>
 
         {isAdmin && (
           <Link
@@ -189,15 +189,15 @@ export default function AccountPage() {
             className="flex items-center justify-between bg-brand-rose/15 border border-brand-rose/30 rounded-2xl p-4 mb-4 hover:bg-brand-rose/20 transition-colors"
           >
             <span className="text-sm font-bold text-white">לוח הניהול שלך</span>
-            <span className="text-brand-rose text-sm">לצפייה בהזמנות ←</span>
+            <span className="text-brand-soft text-sm">לצפייה בהזמנות ←</span>
           </Link>
         )}
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-5 mb-4">
+        <div className="bg-[#211B1E] rounded-[20px] p-5 mb-4">
           {!editing ? (
             <>
               <div className="flex items-center gap-4 mb-5">
-                <div className="w-12 h-12 rounded-full bg-brand-rose/20 flex items-center justify-center text-brand-rose flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-brand-rose/20 flex items-center justify-center text-brand-soft flex-shrink-0">
                   <IconUser className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -216,7 +216,7 @@ export default function AccountPage() {
           ) : (
             <form onSubmit={handleSaveEdit} className="space-y-4">
               {!userData && (
-                <p className="text-xs text-pink-300">החשבון קיים, אבל חסרים פרטים. מלאי שם וטלפון כדי שנוכל לקבוע לך תור.</p>
+                <p className="text-xs text-brand-soft">החשבון קיים, אבל חסרים פרטים. מלאי שם וטלפון כדי שנוכל לקבוע לך תור.</p>
               )}
               <div className="relative">
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500">
@@ -262,7 +262,7 @@ export default function AccountPage() {
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className="flex-1 bg-gradient-to-r from-brand-rose to-pink-700 text-white rounded-full py-2.5 text-sm font-bold disabled:opacity-60"
+                  className="flex-1 bg-brand-rose text-brand-ink rounded-full py-2.5 text-sm font-bold disabled:opacity-60"
                 >
                   {savingEdit ? "שומר..." : "שמירה"}
                 </button>
@@ -295,10 +295,10 @@ export default function AccountPage() {
 
   return (
     <div className="app-shell px-6" style={{ paddingTop: "calc(96px + var(--sat))" }}>
-      <div className="w-14 h-14 rounded-full bg-brand-rose/20 flex items-center justify-center mb-4 text-brand-rose">
+      <div className="w-14 h-14 rounded-full bg-brand-rose/20 flex items-center justify-center mb-4 text-brand-soft">
         {mode === "register" ? <IconSparkle className="w-7 h-7" /> : <IconHeart className="w-7 h-7" />}
       </div>
-      <h1 className="font-serif text-3xl font-bold text-white mb-2">
+      <h1 className="text-3xl font-bold text-white mb-2">
         {mode === "register" ? "בואי נכיר" : "ברוכה השבה"}
       </h1>
       <p className="text-sm text-gray-400 mb-6">
@@ -315,7 +315,7 @@ export default function AccountPage() {
             setError("");
           }}
           className={`flex-1 py-2.5 rounded-full text-sm font-bold transition-colors ${
-            mode === "register" ? "bg-gradient-to-r from-brand-rose to-pink-700 text-white" : "text-gray-400"
+            mode === "register" ? "bg-brand-rose text-brand-ink" : "text-gray-400"
           }`}
         >
           הרשמה
@@ -327,7 +327,7 @@ export default function AccountPage() {
             setError("");
           }}
           className={`flex-1 py-2.5 rounded-full text-sm font-bold transition-colors ${
-            mode === "login" ? "bg-gradient-to-r from-brand-rose to-pink-700 text-white" : "text-gray-400"
+            mode === "login" ? "bg-brand-rose text-brand-ink" : "text-gray-400"
           }`}
         >
           התחברות
@@ -405,7 +405,7 @@ export default function AccountPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full bg-gradient-to-r from-brand-rose to-pink-700 text-white rounded-2xl py-4 font-bold text-lg disabled:opacity-60 active:scale-95 transition-transform"
+          className="w-full bg-brand-rose text-brand-ink rounded-2xl py-4 font-bold text-lg disabled:opacity-60 active:scale-95 transition-transform"
         >
           {submitting ? "רגע..." : mode === "register" ? "יצירת חשבון" : "התחברות"}
         </button>

@@ -73,7 +73,7 @@ export default function CalendarPicker({
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 6l6 6-6 6" />
           </svg>
         </button>
-        <p className="font-serif text-lg text-white tabular-nums">
+        <p className="text-lg text-white tabular-nums">
           {monthNames[viewMonth]} {viewYear}
         </p>
         <button

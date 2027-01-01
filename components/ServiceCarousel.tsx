@@ -5,7 +5,7 @@ import { useBookingSheet } from "@/lib/booking-sheet-context";
 import { useTreatments } from "@/lib/use-doik-data";
 
 const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1457972729786-0411a3b2b626?auto=format&fit=crop&q=80&w=600";
+  "/works/nude-0.webp";
 
 export default function ServiceCarousel() {
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -154,7 +154,7 @@ export default function ServiceCarousel() {
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
           <div className="absolute bottom-0 inset-x-0 p-5" dir="rtl">
             <h3 className="font-bold text-lg mb-1 text-white">{t.title}</h3>
-            <p className="text-xs text-pink-200 font-bold tabular-nums">₪{t.price} • {t.duration} דק'</p>
+            <p className="text-xs text-brand-soft font-bold tabular-nums">₪{t.price} • {t.duration} דק'</p>
           </div>
         </div>
       ))}

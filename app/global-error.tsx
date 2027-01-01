@@ -33,7 +33,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
               marginBottom: 12,
               border: 0,
               borderRadius: 999,
-              background: "#be185d",
+              background: "#E4C98A",
               color: "#fff",
               fontSize: 14,
               fontWeight: 700,

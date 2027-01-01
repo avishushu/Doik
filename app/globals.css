@@ -5,6 +5,13 @@
 :root {
   --sat: env(safe-area-inset-top);
   --sab: env(safe-area-inset-bottom);
+  /* זהב כברירת מחדל. מסך הבית מחליף לפי צבע הלק */
+  --accent: #e4c98a;
+  --ink: #1e1406;
+  --soft: #e4c98a;
+  --accent-rgb: 228 201 138;
+  --ink-rgb: 30 20 6;
+  --soft-rgb: 228 201 138;
 }
 
 html {
@@ -12,12 +19,12 @@ html {
 }
 
 body {
-  background-color: #050505;
+  background-color: #141013;
 }
 
 @layer base {
   h1, h2, h3 {
-    @apply font-serif;
+    @apply font-sans;
   }
 }
 

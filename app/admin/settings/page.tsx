@@ -46,7 +46,7 @@ export default function AdminSettingsPage() {
 
   return (
     <div className="app-shell px-6" style={{ paddingTop: "calc(96px + var(--sat))" }}>
-      <h1 className="font-serif text-3xl font-bold text-white mb-2">הגדרות</h1>
+      <h1 className="text-3xl font-bold text-white mb-2">הגדרות</h1>
       <p className="text-sm text-gray-400 mb-8">
         המרווח הזה חל אוטומטית אחרי כל טיפול, כדי שיהיה לך זמן ניקוי ומעבר בין לקוחות.
       </p>
@@ -71,7 +71,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full bg-gradient-to-r from-brand-rose to-pink-700 text-white rounded-2xl py-4 font-bold disabled:opacity-60"
+            className="w-full bg-brand-rose text-brand-ink rounded-2xl py-4 font-bold disabled:opacity-60"
           >
             {saving ? "שומרת..." : "שמירת הגדרות"}
           </button>

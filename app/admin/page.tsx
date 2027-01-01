@@ -56,8 +56,8 @@ export default function AdminPage() {
   return (
     <div className="app-shell px-6" style={{ paddingTop: "calc(96px + var(--sat))" }}>
       <div className="flex items-center justify-between mb-2">
-        <h1 className="font-serif text-3xl font-bold text-white">הזמנות קרובות</h1>
-        <Link href="/account" className="text-sm text-brand-rose font-semibold">
+        <h1 className="text-3xl font-bold text-white">הזמנות קרובות</h1>
+        <Link href="/account" className="text-sm text-brand-soft font-semibold">
           החשבון שלי ←
         </Link>
       </div>
@@ -71,10 +71,10 @@ export default function AdminPage() {
 
       <div className="space-y-3">
         {bookings.map((b) => (
-          <div key={b.id} className="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <div key={b.id} className="bg-[#211B1E] rounded-[20px] p-4">
             <div className="flex justify-between items-start mb-2">
               <h3 className="font-bold text-white">{b.treatment}</h3>
-              <span className="text-brand-rose text-sm font-bold tabular-nums">
+              <span className="text-brand-soft text-sm font-bold tabular-nums">
                 {b.date} · {b.time}
               </span>
             </div>

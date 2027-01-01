@@ -212,7 +212,7 @@ export default function AvailabilityPage() {
 
   return (
     <div className="app-shell px-6" style={{ paddingTop: "calc(96px + var(--sat))" }}>
-      <h1 className="font-serif text-3xl font-bold text-white mb-2">ניהול זמינות</h1>
+      <h1 className="text-3xl font-bold text-white mb-2">ניהול זמינות</h1>
       <p className="text-sm text-gray-400 mb-6">
         לחצי על יום כדי לראות הזמנות ולערוך שעות, או סמני טווח ימים שלם בבת אחת.
       </p>
@@ -252,7 +252,7 @@ export default function AvailabilityPage() {
                 <div key={b.id} className="bg-black/20 border border-white/5 rounded-xl p-3">
                   <div className="flex justify-between items-start mb-1">
                     <span className="text-white text-sm font-semibold">{b.treatment}</span>
-                    <span className="text-brand-rose text-xs font-bold tabular-nums">{b.time}</span>
+                    <span className="text-brand-soft text-xs font-bold tabular-nums">{b.time}</span>
                   </div>
                   <p className="text-xs text-gray-400">{b.name}</p>
                   <p className="text-xs text-gray-500" dir="ltr">{b.phone}</p>
@@ -292,7 +292,7 @@ export default function AvailabilityPage() {
                 </div>
               ))}
             </div>
-            <button type="button" onClick={addEditWindow} className="text-brand-rose text-xs font-semibold mb-4">
+            <button type="button" onClick={addEditWindow} className="text-brand-soft text-xs font-semibold mb-4">
               + הוספת חלון שעות
             </button>
 
@@ -303,7 +303,7 @@ export default function AvailabilityPage() {
                 type="button"
                 onClick={saveSelectedDay}
                 disabled={savingDay}
-                className="flex-1 bg-gradient-to-r from-brand-rose to-pink-700 text-white rounded-full py-2.5 text-sm font-bold disabled:opacity-60"
+                className="flex-1 bg-brand-rose text-brand-ink rounded-full py-2.5 text-sm font-bold disabled:opacity-60"
               >
                 {savingDay ? "שומרת..." : "שמירת שעות"}
               </button>
@@ -332,7 +332,7 @@ export default function AvailabilityPage() {
         </button>
 
         {showQuickForm && (
-          <form onSubmit={handleQuickAdd} className="bg-white/5 border border-white/10 rounded-2xl p-5 mt-3 space-y-4">
+          <form onSubmit={handleQuickAdd} className="bg-[#211B1E] rounded-[20px] p-5 mt-3 space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-xs text-gray-400 mb-1 block">מתאריך</label>
@@ -385,7 +385,7 @@ export default function AvailabilityPage() {
                   </div>
                 ))}
               </div>
-              <button type="button" onClick={addQuickWindow} className="mt-2 text-brand-rose text-sm font-semibold">
+              <button type="button" onClick={addQuickWindow} className="mt-2 text-brand-soft text-sm font-semibold">
                 + הוספת חלון שעות נוסף
               </button>
             </div>
@@ -395,7 +395,7 @@ export default function AvailabilityPage() {
             <button
               type="submit"
               disabled={quickSaving}
-              className="w-full bg-gradient-to-r from-brand-rose to-pink-700 text-white rounded-full py-3 text-sm font-bold disabled:opacity-60"
+              className="w-full bg-brand-rose text-brand-ink rounded-full py-3 text-sm font-bold disabled:opacity-60"
             >
               {quickSaving ? "שומרת..." : "סימון הימים כפנויים"}
             </button>
