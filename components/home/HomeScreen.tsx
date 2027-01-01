@@ -4,10 +4,10 @@ import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { useAuthContext } from "@/lib/auth-context";
 import { useBookingSheet } from "@/lib/booking-sheet-context";
-import { useTreatments } from "@/lib/use-doik-data";
 import { useNextBooking } from "@/lib/use-home-status";
 import { friendlyDay, todayIL } from "@/lib/date-utils";
 import { WORKS } from "@/lib/works-data";
+import { WORK_DESIGNS } from "@/lib/design";
 import { WorksLayers, useWorks } from "./WorksHero";
 import WorkGallery from "./WorkGallery";
 import NailArt from "./NailArt";
@@ -42,7 +42,6 @@ function countdown(minutes: number) {
 export default function HomeScreen() {
   const { userData } = useAuthContext();
   const { open, isOpen } = useBookingSheet();
-  const { treatments, loading, error } = useTreatments();
   const { next, minutes } = useNextBooking();
   const [gallery, setGallery] = useState<number | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -100,9 +99,11 @@ export default function HomeScreen() {
 
       <div className="relative bg-[color-mix(in_srgb,var(--accent)_6%,#141013)] transition-colors duration-700 rounded-t-[28px] px-5 pt-5 pb-28 flex flex-col gap-7 shadow-[0_-12px_32px_rgba(0,0,0,.25)]">
         <div>
-          <div className="flex justify-between">
+          <div className="relative flex justify-between">
+            {/* הטבעת שמחברת את הדוגמיות */}
+            <span className="absolute inset-x-1 bottom-[7px] h-px bg-gradient-to-l from-transparent via-[#D9B766]/60 to-transparent" />
             {WORKS.map((w, k) => (
-              <button key={w.id} onClick={() => show(k)} aria-label={w.name} aria-pressed={k === current} className={`w-[50px] h-[72px] transition-transform duration-500 ${k === current ? "-translate-y-1.5" : ""}`}>
+              <button key={w.id} onClick={() => show(k)} aria-label={w.name} aria-pressed={k === current} className={`w-[48px] h-[82px] transition-transform duration-500 ${k === current ? "-translate-y-1.5" : ""}`}>
                 <NailArt id={w.id} selected={k === current} />
               </button>
             ))}
@@ -127,31 +128,18 @@ export default function HomeScreen() {
               </div>
             </div>
           )}
-          <button onClick={() => open()} className="h-14 rounded-full bg-[var(--accent)] text-[var(--ink)] transition-colors duration-700 text-[17px] font-bold">
+          <button onClick={() => open(undefined, WORK_DESIGNS[work.id])} className="h-14 rounded-full bg-[var(--accent)] text-[var(--ink)] transition-colors duration-700 text-[17px] font-bold">
             בא לי גם כזה
           </button>
         </section>
 
-        <section className="flex flex-col gap-3">
-          <div className="flex justify-between items-baseline">
-            <h2 className="text-xl font-sans font-bold">טיפולים</h2>
-            <Link href="/services" className="text-[15px] text-[var(--soft)] transition-colors duration-700">לכולם</Link>
-          </div>
-          <div className={`${CARD} px-4 py-1 divide-y divide-[#342C30]`}>
-            {loading && <p className="py-5 text-[15px] text-[#A99DA1]">טוען טיפולים...</p>}
-            {error && <p className="py-5 text-[15px] text-[#A99DA1]">לא הצלחנו לטעון את הטיפולים, נסי לרענן</p>}
-            {!loading && !error && treatments.length === 0 && <p className="py-5 text-[15px] text-[#A99DA1]">הטיפולים יתעדכנו בקרוב</p>}
-            {treatments.slice(0, 4).map((t) => (
-              <button key={t.id} onClick={() => open({ title: t.title, price: String(t.price), duration: String(t.duration) })} className="w-full min-h-16 flex justify-between items-center text-right">
-                <span>
-                  <span className="block text-[17px] font-semibold">{t.title}</span>
-                  <span className="text-[13px] text-[#A99DA1]">{t.duration} דק׳ · ₪{t.price}</span>
-                </span>
-                <span className="text-[15px] font-semibold text-[var(--soft)] transition-colors duration-700">קביעה</span>
-              </button>
-            ))}
-          </div>
-        </section>
+        <Link href="/services" className={`${CARD} p-4 flex items-center justify-between`}>
+          <span>
+            <span className="block text-lg font-bold">בא לי לעצב לבד</span>
+            <span className="text-[13px] text-[#A99DA1]">צבע, גימור, קישוט וצורה</span>
+          </span>
+          <span className="w-11 h-11 rounded-full bg-[var(--accent)] text-[var(--ink)] flex items-center justify-center text-2xl">‹</span>
+        </Link>
 
         <section className="flex flex-col items-center gap-4">
           <div className="grid grid-cols-4 gap-2 w-full">
@@ -173,7 +161,7 @@ export default function HomeScreen() {
       </div>
 
       {gallery !== null && (
-        <WorkGallery work={WORKS[gallery]} onClose={() => setGallery(null)} onBook={() => { setGallery(null); open(); }} />
+        <WorkGallery work={WORKS[gallery]} onClose={() => setGallery(null)} onBook={() => { const id = WORKS[gallery].id; setGallery(null); open(undefined, WORK_DESIGNS[id]); }} />
       )}
     </div>
   );

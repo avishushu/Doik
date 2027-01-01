@@ -18,7 +18,7 @@ const GLITTER = Array.from({ length: 130 }, (_, k) => [3 + ((k * 17.3) % 44), 4 
 export default function NailArt({ id, selected = false }: { id: string; selected?: boolean }) {
   const [a, b, c] = BASE[id] ?? BASE.nude;
   return (
-    <svg viewBox="-3 -2 56 76" className="w-full h-full overflow-visible" aria-hidden="true" style={{ filter: "drop-shadow(0 3px 3px rgba(0,0,0,.45))" }}>
+    <svg viewBox="-3 -2 56 90" className="w-full h-full overflow-visible" aria-hidden="true" style={{ filter: "drop-shadow(0 3px 3px rgba(0,0,0,.45))" }}>
       <defs>
         <radialGradient id={`base-${id}`} cx="40%" cy="36%" r="72%">
           <stop offset="0" stopColor={a} />
@@ -38,6 +38,9 @@ export default function NailArt({ id, selected = false }: { id: string; selected
           <path d={SHAPE} />
         </clipPath>
       </defs>
+      {/* מקל דוגמית כמו במניפת הצבעים בסלון */}
+      <path d="M19 62H31L28.500 73C28 75 22 75 21.500 73Z" fill="#fff" opacity=".16" stroke="#fff" strokeOpacity=".28" strokeWidth=".7" />
+      <circle cx="25" cy="79" r="5" fill="none" stroke="#D9B766" strokeWidth="1.800" />
       <g clipPath={`url(#clip-${id})`}>
         <rect width="50" height="68" fill={`url(#base-${id})`} />
         {id === "french" && <path d="M0 0H50V20C40 10 10 10 0 20Z" fill="#FCF9F5" />}

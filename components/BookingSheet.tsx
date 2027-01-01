@@ -1,5 +1,7 @@
 "use client";
 
+import DesignStudio from "@/components/design/DesignStudio";
+import { DEFAULT_DESIGN, Design, describeDesign } from "@/lib/design";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import confetti from "canvas-confetti";
@@ -42,7 +44,9 @@ function friendlyError(err: any): string {
 }
 
 export default function BookingSheet() {
-  const { isOpen, service, close } = useBookingSheet();
+  const { isOpen, service, preset, ready, close } = useBookingSheet();
+  const [design, setDesign] = useState<Design>(DEFAULT_DESIGN);
+  const [useDesign, setUseDesign] = useState(true);
   const { user, userData, loading: authLoading } = useAuthContext();
   const router = useRouter();
   const isLoggedIn = !!user && !user.isAnonymous;
@@ -117,6 +121,20 @@ export default function BookingSheet() {
       zone.removeEventListener("touchend", onTouchEnd);
     };
   }, [close]);
+
+  // פתיחה: טוענים את העיצוב שנבחר. אם הוא כבר גמור ויש טיפול אחד - ישר לבחירת מועד
+  useEffect(() => {
+    if (!isOpen) return;
+    setDesign(preset ?? DEFAULT_DESIGN);
+    setUseDesign(true);
+  }, [isOpen, preset]);
+
+  useEffect(() => {
+    if (isOpen && ready && treatments.length === 1) {
+      setTreatmentId(treatments[0].id);
+      setStep(1);
+    }
+  }, [isOpen, ready, treatments]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -220,7 +238,7 @@ export default function BookingSheet() {
           tx.set(cellRefs[i], { date: selectedDate, time: c, createdAt: serverTimestamp(), createdBy: uid });
         });
         tx.set(bookingRef, {
-          treatment: selectedTreatment.title,
+          treatment: useDesign ? `${selectedTreatment.title} · ${describeDesign(design)}` : selectedTreatment.title,
           date: selectedDate,
           time: selectedTime,
           name: finalName,
@@ -357,38 +375,43 @@ export default function BookingSheet() {
             <>
               {step === 0 && (
                 <div className="py-2">
-                  <h3 className="text-2xl font-bold text-white mb-1">איזה טיפול תרצי?</h3>
-                  <p className="text-sm text-gray-400 mb-5">בחרי מהרשימה כדי להמשיך</p>
+                  <h3 className="text-2xl font-bold text-white mb-3">איזה עיצוב בא לך?</h3>
                   {treatmentsLoading && <p className="text-gray-400 text-sm">טוענת...</p>}
                   {treatmentsError && (
                     <p className="text-sm text-red-400 mb-3">לא הצלחנו לטעון את רשימת הטיפולים. בדקי את החיבור ורענני את העמוד.</p>
                   )}
-                  <div className="space-y-2">
-                    {treatments.map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => {
-                          setTreatmentId(t.id);
-                          setStep(1);
-                        }}
-                        className="w-full flex justify-between items-center bg-white/5 border border-white/10 rounded-2xl p-4 hover:border-brand-rose/40 transition-colors text-right"
-                      >
-                        <div>
-                          <p className="text-white font-semibold">{t.title}</p>
-                          <p className="text-xs text-gray-400 tabular-nums">{t.duration} דקות</p>
-                        </div>
-                        <span className="text-brand-soft font-bold tabular-nums">₪{t.price}</span>
-                      </button>
-                    ))}
-                  </div>
+                  <DesignStudio design={design} onChange={setDesign} />
+                  {treatments.length > 1 && (
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {treatments.map((t) => (
+                        <button key={t.id} type="button" onClick={() => setTreatmentId(t.id)} className={`px-4 h-11 rounded-full border text-sm ${(treatmentId ?? treatments[0].id) === t.id ? "border-brand-rose text-brand-soft" : "border-white/10 text-gray-300"}`}>
+                          {t.title} · ₪{t.price}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {[true, false].map((withDesign) => (
+                    <button
+                      key={String(withDesign)}
+                      type="button"
+                      disabled={treatments.length === 0}
+                      onClick={() => {
+                        setUseDesign(withDesign);
+                        setTreatmentId(treatmentId ?? treatments[0].id);
+                        setStep(1);
+                      }}
+                      className={withDesign ? "w-full h-14 mt-4 rounded-full bg-brand-rose text-brand-ink text-lg font-bold disabled:opacity-50" : "w-full h-11 mt-1 text-sm text-gray-400"}
+                    >
+                      {withDesign ? "להמשיך לבחירת מועד" : "נחליט על העיצוב בתור"}
+                    </button>
+                  ))}
                 </div>
               )}
 
               {step === 1 && (
                 <div className="py-2">
                   <button type="button" onClick={() => setStep(0)} className="text-sm text-gray-400 mb-3">
-                    ← שינוי טיפול
+                    ← חזרה לעיצוב
                   </button>
                   <h3 className="text-2xl font-bold text-white mb-1">מתי נוח לך?</h3>
                   <p className="text-sm text-gray-400 mb-5">{selectedTreatment?.title}</p>

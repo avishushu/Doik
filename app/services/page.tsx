@@ -1,12 +1,22 @@
-import ServiceGrid from "@/components/ServiceGrid";
-import Footer from "@/components/Footer";
+"use client";
 
-export default function ServicesPage() {
+import { useState } from "react";
+import Footer from "@/components/Footer";
+import DesignStudio from "@/components/design/DesignStudio";
+import { useBookingSheet } from "@/lib/booking-sheet-context";
+import { DEFAULT_DESIGN } from "@/lib/design";
+
+export default function DesignPage() {
+  const [design, setDesign] = useState(DEFAULT_DESIGN);
+  const { open } = useBookingSheet();
+
   return (
-    <div className="app-shell px-6" style={{ paddingTop: "calc(96px + var(--sat))" }}>
-      <h1 className="text-3xl font-bold text-white mb-2">כל הטיפולים</h1>
-      <p className="text-sm text-gray-400 mb-8">לחיצה על טיפול פותחת קביעת תור מהירה</p>
-      <ServiceGrid />
+    <div className="app-shell px-4" style={{ paddingTop: "calc(104px + var(--sat))" }}>
+      <h1 className="text-2xl font-bold text-white mb-3 px-1">עיצוב אישי</h1>
+      <DesignStudio design={design} onChange={setDesign} />
+      <button onClick={() => open(undefined, design, true)} className="w-full h-14 mt-5 rounded-full bg-brand-rose text-brand-ink text-lg font-bold">
+        לקבוע תור עם העיצוב הזה
+      </button>
       <Footer />
     </div>
   );

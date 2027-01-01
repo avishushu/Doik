@@ -9,7 +9,7 @@ import { useAuthContext } from "@/lib/auth-context";
 
 const customerNavItems = [
   { href: "/", label: "בית" },
-  { href: "/services", label: "כל הטיפולים" },
+  { href: "/services", label: "עיצוב אישי" },
   { href: "/gallery", label: "גלריה" },
   { href: "/about", label: "אודות" },
   { href: "/account", label: "החשבון שלי" },

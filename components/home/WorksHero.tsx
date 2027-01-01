@@ -6,6 +6,8 @@ import { WORKS } from "@/lib/works-data";
 type Move = { n: number | null; p: number; dir: number; anim: boolean };
 const IDLE: Move = { n: null, p: 0, dir: 1, anim: false };
 const MS = 700;
+// התמונה רחבה פי 2 מהאזור המרכזי, כך שההמשך שלה ממלא מסכים רחבים
+const WIDE = { width: "calc(var(--stage) * 2)", height: "calc(var(--stage) * 2.164)" };
 
 export function useWorks(paused: boolean) {
   const [i, setI] = useState(0);
@@ -90,27 +92,27 @@ export function WorksLayers({ i, move }: { i: number; move: Move }) {
       <img
         src={`/works/bg-${WORKS[n !== null && p > 0.5 ? n : i].id}.webp`}
         alt=""
-        className="absolute inset-0 w-full h-full"
-        style={{ filter: "blur(40px)", transform: "scale(1.25)", objectFit: "cover" }}
+        className="absolute top-0 left-1/2 max-w-none"
+        style={{ ...WIDE, filter: "blur(30px)", transform: "translateX(-50%) scale(1.08)" }}
       />
-      <div className="absolute inset-y-0 left-1/2 -translate-x-1/2" style={{ width: "var(--stage)", maskImage: "linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)", WebkitMaskImage: "linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)" }}>
       {WORKS.map((w, k) => {
         const incoming = k === n;
         const active = k === i;
         const moving = n !== null && (incoming || active);
-        const x = !moving ? 0 : incoming ? -dir * (1 - p) * 49 : dir * p * 49;
+        const x = !moving ? 0 : incoming ? -dir * (1 - p) * 24.5 : dir * p * 24.5;
         return (
           <img
             key={w.id}
             src={`/works/bg-${w.id}.webp`}
             alt={w.name}
             draggable={false}
-            className="absolute inset-0 w-full h-full motion-reduce:!blur-none motion-reduce:!transform-none"
+            className="absolute top-0 left-1/2 max-w-none motion-reduce:!blur-none"
             style={{
+              ...WIDE,
               zIndex: incoming ? 2 : active ? 1 : 0,
               opacity: incoming ? p : active ? (n !== null ? 1 - p : 1) : 0,
               filter: moving ? `blur(${(incoming ? 1 - p : p) * 8}px)` : "none",
-              transform: `translateX(${x}%)`,
+              transform: `translateX(${-50 + x}%)`,
               WebkitMaskImage: moving ? mask : "none",
               maskImage: moving ? mask : "none",
               transition: moving && anim ? `opacity ${ease}, filter ${ease}, transform ${ease}` : "none",
@@ -118,7 +120,6 @@ export function WorksLayers({ i, move }: { i: number; move: Move }) {
           />
         );
       })}
-      </div>
     </div>
   );
 }
